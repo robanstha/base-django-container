@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>base-django-container</title>
+  <meta name="description" content="A Docker-ready Django and Django REST Framework starter with Make, health checks, and GitHub Actions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true"></span>
+        base-django-container
+      </a>
+      <nav class="nav-links">
+        <a href="#start">Quick start</a>
+        <a href="#make">Make</a>
+        <a href="#pages">GitHub Pages</a>
+        <a href="https://github.com/robanstha/base-django-container">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Django · REST Framework · Docker</div>
+          <h1>A clean base for containerized Django apps.</h1>
+          <p class="lede">
+            Spin up Django and Django REST Framework in Docker, run everyday
+            tasks through Make, and publish this project site with GitHub Actions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Get started</a>
+            <a class="btn btn-ghost" href="https://github.com/robanstha/base-django-container">View repository</a>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Example Make session">
+          <div class="terminal-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <pre><span class="prompt">$</span> make help
+<span class="muted">  Docker, Django, docs, and cleanup targets</span>
+
+<span class="prompt">$</span> make build
+<span class="prompt">$</span> make up
+<span class="muted">  ✓ Django is starting at http://localhost:8000</span>
+
+<span class="prompt">$</span> make health
+{"status":"ok","service":"django-backend"}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2>What you get</h2>
+      <p class="section-copy">The repository is a development base: Compose for local work, environment-driven settings, and a production-style Gunicorn path when you need it.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Docker Compose</h3>
+          <p>Python 3.13 image, live-mounted source, health checks, and automatic migrations on start.</p>
+        </article>
+        <article class="card">
+          <h3>Django + DRF</h3>
+          <p>Home page, JSON health endpoints, admin, WhiteNoise static files, and REST Framework installed.</p>
+        </article>
+        <article class="card">
+          <h3>Make workflow</h3>
+          <p>A single <code>make help</code> lists build, logs, migrations, tests, docs, and cleanup commands.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="start">
+      <h2>Quick start</h2>
+      <p class="section-copy">Docker and Docker Compose are required. Make is optional, but it is the shortest path.</p>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <pre><span class="prompt">$</span> git clone https://github.com/robanstha/base-django-container.git
+<span class="prompt">$</span> cd base-django-container
+<span class="prompt">$</span> make env
+<span class="prompt">$</span> make build
+<span class="prompt">$</span> make up</pre>
+      </div>
+      <p class="section-copy" style="margin-top: 18px;">
+        Open <code>http://localhost:8000</code>. Create an admin user with
+        <code>make createsuperuser</code>.
+      </p>
+    </section>
+
+    <section class="wrap" id="make">
+      <h2>Make targets</h2>
+      <p class="section-copy">Run <code>make</code> or <code>make help</code> to print the same list in your terminal.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Target</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>make help</code></td><td>Show grouped commands and usage</td></tr>
+            <tr><td><code>make build</code></td><td>Build the Docker image</td></tr>
+            <tr><td><code>make up</code></td><td>Start Django in the background</td></tr>
+            <tr><td><code>make down</code></td><td>Stop and remove containers</td></tr>
+            <tr><td><code>make logs</code></td><td>Follow application logs</td></tr>
+            <tr><td><code>make migrate</code></td><td>Apply database migrations</td></tr>
+            <tr><td><code>make test</code></td><td>Run the Django test suite</td></tr>
+            <tr><td><code>make prod</code></td><td>Start Gunicorn with debug disabled</td></tr>
+            <tr><td><code>make docs</code></td><td>Preview this site locally on port 8080</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="pages">
+      <h2>GitHub Pages</h2>
+      <p class="section-copy">
+        GitHub Pages hosts static files. This documentation site is published from
+        <code>docs/</code> by the <code>Deploy GitHub Pages</code> workflow.
+        The Django application itself still runs in Docker, because Pages cannot
+        execute Python.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <h3>Automatic deploys</h3>
+          <p>Pushes to <code>main</code> that change <code>docs/</code> publish the site.</p>
+        </article>
+        <article class="card">
+          <h3>Manual deploys</h3>
+          <p>Run the workflow from the Actions tab with <code>workflow_dispatch</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Local preview</h3>
+          <p><code>make docs</code> serves the same files at <code>http://localhost:8080</code>.</p>
+        </article>
+      </div>
+      <p class="note">
+        After the first workflow run, confirm Pages is enabled under
+        Settings → Pages, with the source set to GitHub Actions.
+        The published URL is
+        <a href="https://robanstha.github.io/base-django-container/">robanstha.github.io/base-django-container</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      MIT licensed ·
+      <a href="https://github.com/robanstha/base-django-container">robanstha/base-django-container</a>
+    </div>
+  </footer>
+</body>
+</html>
